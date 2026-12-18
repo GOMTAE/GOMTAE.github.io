@@ -7,20 +7,20 @@
   <meta property="og:title" content="MissionBench" />
   <meta property="og:description" content="Zero-Shot Mission-Level Evaluation for Aerial MLLM Agents" />
   <meta property="og:url" content="https://GOMTAE.github.io/publications/missionbench.html" />
-  <meta property="og:image" content="../images/MissionBench/missionbench_intro.png" />
+  <meta property="og:image" content="https://gomtae.github.io/assets/portfolio/media/missionbench-social.jpg" />
   <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:height" content="710" />
   <meta name="twitter:title" content="MissionBench">
   <meta name="twitter:description" content="Zero-Shot Mission-Level Evaluation for Aerial MLLM Agents">
-  <meta name="twitter:image" content="../images/MissionBench/missionbench_intro.png">
+  <meta name="twitter:image" content="https://gomtae.github.io/assets/portfolio/media/missionbench-social.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="keywords" content="MissionBench, aerial robotics, MLLM, benchmark, drone, UAV, zero-shot">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>MissionBench</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/portfolio/favicon.svg">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="static/css/index.css">
 
@@ -64,32 +64,243 @@
       max-width: 900px;
     }
 
-    :root {
-      --pst-color-text-base: #4a4a4a;
-      --pst-color-border: rgba(127, 127, 127, 0.18);
-      color-scheme: light;
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 0 auto;
     }
 
-    .leaderboard-container {
-      max-width: 100%;
-      overflow-x: auto;
+    .stat-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid #e4e4e0;
+      border-radius: 8px;
+      padding: 18px 12px;
+      text-align: center;
+      background: #ffffff;
+    }
+
+    .stat-value {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #363636;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      line-height: 1.3;
+      color: #5c5c5c;
+    }
+
+    .section.hero > .container {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .panel-card {
       border: 1px solid #ddd;
       border-radius: 8px;
       padding: 20px;
       background: #ffffff;
-      color-scheme: light;
     }
 
-    #grouped_by_family {
-      height: 400px;
-      max-width: 100%;
-      color-scheme: light;
+    .chart-scroll,
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .chart-frame {
+      position: relative;
+      height: 420px;
+      min-width: 860px;
+    }
+
+    .metric-toggle {
+      justify-content: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .data-table {
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .data-table td:not(:first-child),
+    .data-table th:not(:first-child) {
+      text-align: right;
+    }
+
+    .data-table.is-centered td:not(:first-child),
+    .data-table.is-centered th:not(:first-child) {
+      text-align: center;
+    }
+
+    .data-table.is-centered {
+      font-size: 0.85rem;
+    }
+
+    .data-table.is-centered td:last-child {
+      white-space: normal;
+      min-width: 150px;
+    }
+
+    .data-table th button {
+      all: unset;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .data-table th button:focus-visible {
+      outline: 2px solid #2a78d6;
+      outline-offset: 2px;
+    }
+
+    .data-table th[aria-sort="descending"] button::after { content: " \25BE"; }
+    .data-table th[aria-sort="ascending"] button::after { content: " \25B4"; }
+
+    .data-table .is-best { font-weight: 700; }
+    .data-table .is-ours td, .data-table .is-ours th { background: #eef4fd; font-weight: 600; }
+    .data-table .yes { color: #008300; }
+    .data-table .no { color: #b3b2ac; }
+    .data-table .group-start td, .data-table .group-start th { border-top: 2px solid #dbdbdb; }
+
+    .family-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .open-tag {
+      margin-left: 8px;
+      height: 1.4em;
+      font-size: 0.7rem;
+    }
+
+    .failure-chart {
+      --f-success: #dcdbd5;
+      --f-unmet: #2a78d6;
+      --f-align: #eb6834;
+      --f-collision: #1baf7a;
+      --f-drift: #eda100;
+      --f-premature: #e87ba4;
+      --f-budget: #6250d6;
+    }
+
+    .failure-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .failure-row > span:first-child {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .failure-bar {
+      display: flex;
+      gap: 2px;
+      height: 34px;
+    }
+
+    .failure-bar span {
+      position: relative;
+      flex: 0 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #0b0b0b;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .failure-bar span:first-child { border-radius: 4px 0 0 4px; }
+    .failure-bar span:last-child { border-radius: 0 4px 4px 0; }
+    .failure-bar .f-unmet, .failure-bar .f-budget { color: #ffffff; }
+
+    .failure-bar span:hover::after,
+    .failure-bar span:focus-visible::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f1f1e;
+      color: #ffffff;
+      padding: 5px 9px;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 400;
+      white-space: nowrap;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .f-success { background: var(--f-success); }
+    .f-unmet { background: var(--f-unmet); }
+    .f-align { background: var(--f-align); }
+    .f-collision { background: var(--f-collision); }
+    .f-drift { background: var(--f-drift); }
+    .f-premature { background: var(--f-premature); }
+    .f-budget { background: var(--f-budget); }
+
+    .failure-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 18px;
+      margin: 14px 0 0;
+      font-size: 0.82rem;
+      color: #4a4a4a;
+    }
+
+    .failure-legend i {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      margin-right: 6px;
+    }
+
+    .failure-groups {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: #5c5c5c;
+    }
+
+    .section-note {
+      max-width: 820px;
+      margin: 0 auto 1.5rem;
+      color: #4a4a4a;
+    }
+
+    @media (max-width: 768px) {
+      .stat-strip { grid-template-columns: repeat(2, 1fr); }
+      .stat-strip .stat-tile:last-child { grid-column: 1 / -1; }
+      .failure-row, .failure-groups { grid-template-columns: 1fr; gap: 4px; }
+      .failure-row > span:first-child { text-align: left; }
+      .failure-bar span { font-size: 0.7rem; }
     }
   </style>
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="static/js/chart.umd.min.js"></script>
 </head>
 
 <body>
@@ -167,18 +378,33 @@
     <div class="container is-max-desktop">
       <div class="hero-body">
         <figure class="image">
-          <img src="../images/MissionBench/missionbench_intro.png" alt="MissionBench overview figure">
+          <a href="../images/MissionBench/missionbench_intro.png" title="Open the full-resolution figure">
+            <img src="../assets/portfolio/media/missionbench-1920.webp"
+              srcset="../assets/portfolio/media/missionbench-640.webp 640w, ../assets/portfolio/media/missionbench-1280.webp 1280w, ../assets/portfolio/media/missionbench-1920.webp 1920w"
+              sizes="(min-width: 1024px) 912px, 100vw" width="1920" height="1135"
+              alt="MissionBench overview: an example reporting mission, the closed-loop evaluation pipeline, and the distribution of the 150 missions over four mission types and six environment types.">
+          </a>
         </figure>
         <p class="has-text-justified"
           style="margin-top: 1rem; font-size: 0.95rem; color: #555; max-width: 860px; margin-left: auto; margin-right: auto;">
-          <strong>MissionBench.</strong> Our proposed MLLM benchmark evaluates mission-level aerial reasoning across
-          four task families:
-          Reporting, Inspection, Manipulation, and Patrol, and five types of environments. Each episode begins with a
-          single
-          natural-language directive. The agent must then iteratively decide where to go, how to position itself, and
-          what
-          outcomes to report to complete the mission.
+          <strong>MissionBench</strong> evaluates MLLMs on aerial missions from four task families (Reporting,
+          Inspection, Manipulation, and Patrol) in six environment types. Each episode begins with a single
+          natural-language directive. The agent must then iteratively decide where to go, how to position itself,
+          and what results to report to complete the mission.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key numbers -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container is-max-desktop">
+      <div class="stat-strip">
+        <div class="stat-tile"><div class="stat-value">150</div><div class="stat-label">aerial missions</div></div>
+        <div class="stat-tile"><div class="stat-value">6</div><div class="stat-label">environment types</div></div>
+        <div class="stat-tile"><div class="stat-value">4</div><div class="stat-label">task families</div></div>
+        <div class="stat-tile"><div class="stat-value">26</div><div class="stat-label">MLLMs evaluated</div></div>
+        <div class="stat-tile"><div class="stat-value">58.9%</div><div class="stat-label">best success rate<br>(human: 91.1%)</div></div>
       </div>
     </div>
   </section>
@@ -191,38 +417,84 @@
           <h2 class="title is-3">Abstract</h2>
           <div class="content has-text-justified">
             <p>
-              MissionBench is a mission-level aerial benchmark for testing frozen, off-the-shelf MLLMs on
-              long-horizon drone tasks from a single high-level instruction. Instead of evaluating isolated
-              skills, it measures end-to-end performance in realistic environments where agents must coordinate
-              perception, planning, movement, viewpoint selection, and reporting. Across 22 models evaluated
-              in the paper, even the best systems achieve below 35% success, showing that mission-level
-              embodied reasoning remains a hard open problem.
+              Multimodal Large Language Models (MLLMs) are emerging as core reasoning modules for embodied agents,
+              yet it remains unclear how well general-purpose models can solve long-horizon embodied tasks from a
+              single high-level instruction. We introduce MissionBench, a benchmark for mission-level evaluation of
+              MLLMs in aerial 3D environments. It comprises 150 missions across six types of simulation
+              environments and four task families. Agents must autonomously plan, navigate, and report outcomes
+              using only egocentric observations and their action history, without aerial-specific fine-tuning.
+            </p>
+            <p>
+              Among the 26 open- and closed-source MLLMs evaluated, most complete fewer than 10% of the test
+              missions, but the strongest reach a success rate of up to 58.9%, compared to 91.1% human
+              performance. Despite large variations between model families, performance grows with parameter count
+              within the dense Qwen 3.5 family, and newer generations generally outperform their predecessors. Our
+              analysis shows that mission-level competence requires coordinating multiple capabilities beyond
+              spatial perception, including multi-step planning and adaptive reasoning. This motivates closed-loop
+              evaluation of general-purpose models as embodied agents.
             </p>
             <ul>
-              <li><strong>120 missions</strong> across <strong>5 photorealistic environments</strong>.</li>
-              <li><strong>4 task families</strong>: Reporting, Inspection, Manipulation, and Patrol.</li>
-              <li>A <strong>closed-loop evaluation protocol</strong> that separates mission understanding from spatial
-                execution.</li>
-              <li>Evaluation of <strong>22 open- and closed-source MLLMs</strong> in zero-shot settings.</li>
+              <li><strong>150 missions</strong> in <strong>nine high-fidelity simulation scenes</strong> grouped
+                into six environment types.</li>
+              <li><strong>4 task families</strong>: Reporting, Inspection, Manipulation, and Patrol, each mission
+                defined by one high-level instruction.</li>
+              <li>A <strong>closed-loop evaluation framework</strong> with continuous-magnitude 4-DOF control that
+                separates mission understanding from spatial execution.</li>
+              <li>Zero-shot evaluation of <strong>26 open- and closed-source MLLMs</strong>, with two human
+                baselines.</li>
             </ul>
-            <p>
-              Current models struggle with robust mission completion in aerial environments. Performance
-              improves with model scale, but gains are still far from reliable autonomy. Strong mission
-              performance requires coordinated capabilities beyond visual recognition alone.
-            </p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Benchmark comparison -->
+  <section class="section" id="comparison">
+    <div class="container is-max-desktop">
+      <h2 class="title has-text-centered">Comparison with Aerial Benchmarks</h2>
+      <p class="has-text-centered section-note">
+        MissionBench combines continuous 4-DOF control, mission-level success criteria, and explicit reporting
+        in a single closed-loop episode.
+      </p>
+      <div class="panel-card table-scroll">
+        <table class="table is-fullwidth is-narrow data-table is-centered">
+          <caption class="is-size-7" style="caption-side: bottom; padding-top: 0.75rem; color: #5c5c5c; white-space: normal; text-align: left;">
+            <em>Paradigm:</em> Route (step-by-step instructions), Goal (destination only), ObjNav (find
+            object/SAR), Mission (task-level objective). <em>RGB-only:</em> agent relies only on RGB input.
+            <em>Action:</em> Disc. (discrete primitives), Wpt. (waypoints), Cont. (motion actions with
+            continuously variable magnitude). <em>Pose:</em> agent must select a viewpoint to complete the task.
+            <em>Success:</em> Dist. (distance to goal), Hierarch. (step-, loop-, and task-level evaluation),
+            Mission (task completion). <em>Tasks:</em> Rep (reporting), Insp (inspection), Manip (manipulation),
+            Patrol.
+          </caption>
+          <thead>
+            <tr><th>Benchmark</th><th>Paradigm</th><th>RGB-only</th><th>Action</th><th>DOF</th><th>Pose</th><th>Success</th><th>Rep</th><th>Insp</th><th>Manip</th><th>Patrol</th><th>Simulator</th></tr>
+          </thead>
+          <tbody>
+              <tr><th>AerialVLN</th><td>Route</td><td><span class="no" aria-label="no">✗</span></td><td>Disc.</td><td>4</td><td><span class="no" aria-label="no">✗</span></td><td>Dist.</td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td>AirSim + UE4</td></tr>
+              <tr><th>AVDN</th><td>Route</td><td><span class="yes" aria-label="yes">✓</span></td><td>Wpt.</td><td>3</td><td><span class="no" aria-label="no">✗</span></td><td>Dist.</td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td>xView</td></tr>
+              <tr><th>OpenUAV</th><td>Route</td><td><span class="no" aria-label="no">✗</span></td><td>Wpt.</td><td>6</td><td><span class="no" aria-label="no">✗</span></td><td>Dist.</td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td>AirSim + UE4</td></tr>
+              <tr><th>OpenFly</th><td>Route</td><td><span class="yes" aria-label="yes">✓</span></td><td>Disc.</td><td>4</td><td><span class="no" aria-label="no">✗</span></td><td>Dist.</td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td>AirSim + UE, GTAV, GEarth, 3DGS</td></tr>
+              <tr><th>CityNav</th><td>Goal</td><td><span class="no" aria-label="no">✗</span></td><td>Disc.</td><td>4</td><td><span class="no" aria-label="no">✗</span></td><td>Dist.</td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td>SensatUrban + Potree</td></tr>
+              <tr class="group-start"><th>FlySearch</th><td>ObjNav</td><td><span class="yes" aria-label="yes">✓</span></td><td>Cont.</td><td>3</td><td><span class="no" aria-label="no">✗</span></td><td>Dist.</td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td>UnrealCV + UE5</td></tr>
+              <tr><th>UAV-ON</th><td>ObjNav</td><td><span class="no" aria-label="no">✗</span></td><td>Cont.</td><td>4</td><td><span class="no" aria-label="no">✗</span></td><td>Dist.</td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td>AirSim + UE</td></tr>
+              <tr class="group-start"><th>ESARBench</th><td>Mission</td><td><span class="no" aria-label="no">✗</span></td><td>Disc./Wpt.</td><td>4</td><td><span class="no" aria-label="no">✗</span></td><td>Mission</td><td><span class="no" aria-label="no">✗</span></td><td><span class="yes" aria-label="yes">✓</span></td><td><span class="no" aria-label="no">✗</span></td><td><span class="no" aria-label="no">✗</span></td><td>AirSim + UE5</td></tr>
+              <tr><th>BEDI</th><td>Mission</td><td><span class="yes" aria-label="yes">✓</span></td><td>Disc./Wpt.</td><td>4</td><td><span class="yes" aria-label="yes">✓</span></td><td>Hierarch.</td><td><span class="no" aria-label="no">✗</span></td><td><span class="yes" aria-label="yes">✓</span></td><td><span class="yes" aria-label="yes">✓</span></td><td><span class="no" aria-label="no">✗</span></td><td>AirSim + UE4</td></tr>
+              <tr class="is-ours"><th>MissionBench (ours)</th><td>Mission</td><td><span class="yes" aria-label="yes">✓</span></td><td>Cont.</td><td>4</td><td><span class="yes" aria-label="yes">✓</span></td><td>Mission</td><td><span class="yes" aria-label="yes">✓</span></td><td><span class="yes" aria-label="yes">✓</span></td><td><span class="yes" aria-label="yes">✓</span></td><td><span class="yes" aria-label="yes">✓</span></td><td>UE5 + Cosys-AirSim</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- Sample Missions -->
-  <section class="hero is-small">
+  <section class="hero is-small is-light">
     <div class="hero-body">
       <div class="container is-max-desktop">
         <h2 class="title has-text-centered">Sample Missions</h2>
 
-        <h3 class="title is-5 has-text-centered" style="margin-top: 2rem;">Visual Inspection</h3>
+        <h3 class="title is-5 has-text-centered" style="margin-top: 2rem;">Inspection and Reporting</h3>
         <div class="mission-grid">
           <div class="mission-card">
             <div class="mission-caption">Inspect the top of the isolated house</div>
@@ -241,7 +513,7 @@
 
         <hr class="section-divider">
 
-        <h3 class="title is-5 has-text-centered">Area Patrolling</h3>
+        <h3 class="title is-5 has-text-centered">Patrol</h3>
         <div class="mission-grid">
           <div class="mission-card">
             <div class="mission-caption">Patrol the main road</div>
@@ -261,7 +533,7 @@
 
         <hr class="section-divider">
 
-        <h3 class="title is-5 has-text-centered">Object Manipulation</h3>
+        <h3 class="title is-5 has-text-centered">Manipulation</h3>
         <div class="mission-grid">
           <div class="mission-card">
             <div class="mission-caption">Drop medical supplies on yard</div>
@@ -282,31 +554,82 @@
   </section>
 
   <!-- Leaderboard -->
-  <section class="section hero is-light" id="leaderboard">
+  <section class="section" id="leaderboard">
     <div class="container is-max-desktop">
       <h2 class="title has-text-centered">MissionBench Leaderboard</h2>
-      <p class="has-text-centered" style="margin-bottom: 1.5rem;">
-        Performance of 22 models on the MissionBench evaluation set (SR).
-        A random-action baseline scores 0% SR, while two human baselines are shown for reference.
-        Open-weight models shown with transparent fill.
+      <p class="has-text-centered section-note">
+        Results for 26 models on the 30-mission Test split, averaged over 3 runs. Two human baselines are shown
+        for reference: continuous keyboard control, and the same structured interface the models use.
+        Open-weight models have a light fill. The dashed line marks a random-action baseline, which scores 0% SR.
       </p>
-      <div class="leaderboard-container">
-        <canvas id="grouped_by_family" width="900" height="400"></canvas>
+      <div class="panel-card">
+        <div class="buttons has-addons metric-toggle" role="group" aria-label="Metric shown in the chart">
+          <button class="button is-small is-dark" data-metric="success_rate" aria-pressed="true">Success Rate</button>
+          <button class="button is-small" data-metric="mission_progress" aria-pressed="false">Mission Progress</button>
+          <button class="button is-small" data-metric="oracle_sr" aria-pressed="false">Oracle SR</button>
+          <button class="button is-small" data-metric="cr" aria-pressed="false">Collision Rate</button>
+          <button class="button is-small" data-metric="eff" aria-pressed="false">Step Efficiency</button>
+        </div>
+        <div class="chart-scroll">
+          <div class="chart-frame">
+            <canvas id="grouped_by_family" role="img"
+              aria-label="Bar chart of the selected metric for each model, grouped by model family. The table below lists the same values."></canvas>
+          </div>
+        </div>
       </div>
-      <p class="has-text-centered is-size-7" style="margin-top: 0.75rem; color: #888;">
-        For full documentation and configuration templates, see the
-        <a href="https://github.com/FraunhoferIVI/MissionBench" target="_blank">GitHub repository</a>.
+      <div class="panel-card table-scroll" style="margin-top: 1.25rem;">
+        <table class="table is-fullwidth is-hoverable is-narrow data-table" id="leaderboard-table">
+          <caption class="is-size-7" style="caption-side: bottom; padding-top: 0.75rem; color: #5c5c5c; white-space: normal;">
+            SR = Success Rate, MP = Mission Progress, OSR = Oracle Success Rate (agent passes within 5 m of the
+            target at any point), CR = Collision Rate, Eff = Step Efficiency. Bold marks the best model per
+            column. Select a column header to sort.
+          </caption>
+        </table>
+      </div>
+
+      <h3 class="title is-4 has-text-centered" style="margin-top: 3rem;">Results by Mission Type</h3>
+      <p class="has-text-centered section-note">
+        Success Rate / Mission Progress on the Test split. Manipulation and patrol missions remain the hardest
+        for models.
       </p>
+      <div class="panel-card table-scroll">
+        <table class="table is-fullwidth is-narrow data-table">
+          <thead>
+            <tr><th>Agent</th><th>Overall (30)</th><th>Reporting (17)</th><th>Inspection (7)</th><th>Manipulation (3)</th><th>Patrol (3)</th></tr>
+          </thead>
+          <tbody>
+              <tr><th>Claude Opus 5.5</th><td>55.6 / 83.4</td><td>72.5 / 87.5</td><td>38.1 / 86.8</td><td>22.2 / 87.9</td><td>33.3 / 48.1</td></tr>
+              <tr><th>Gemini 3.1 Pro</th><td>38.9 / 72.5</td><td>47.1 / 77.4</td><td>38.1 / 67.4</td><td>0.0 / 86.4</td><td>33.3 / 42.5</td></tr>
+              <tr><th>Qwen 3.5 27B</th><td>12.2 / 53.2</td><td>17.6 / 56.8</td><td>9.5 / 57.1</td><td>0.0 / 60.6</td><td>0.0 / 16.4</td></tr>
+              <tr class="group-start"><th>Human baseline (MLLM interface)</th><td>71.7 / 79.5</td><td>88.2 / 83.0</td><td>57.1 / 78.6</td><td>66.7 / 97.1</td><td>16.7 / 43.8</td></tr>
+              <tr><th>Human baseline (keyboard control)</th><td>91.1 / 94.2</td><td>92.2 / 98.5</td><td>100.0 / 95.0</td><td>66.7 / 95.5</td><td>88.9 / 67.2</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
-  <!-- Qualitative Results -->
+  <!-- Failure modes -->
   <section class="section hero is-light" id="qualitative">
     <div class="container is-max-desktop">
-      <h2 class="title has-text-centered">Qualitative Results (Failure Modes)</h2>
-      <p class="has-text-centered" style="margin-bottom: 2rem; color: #555;">
-        Even top-performing models exhibit systematic failure patterns across mission types.
+      <h2 class="title has-text-centered">How Missions Fail</h2>
+      <p class="has-text-centered section-note">
+        Each of a model's 90 Test episodes (30 missions x 3 runs) is assigned to success or a primary failure category. Older models
+        mostly fail with little mission progress: they drift, stop early, or exhaust their step budget. The
+        newest models usually reach the target and fail at the last stage instead, through unmet mission
+        objectives or final alignment.
       </p>
+      <div class="panel-card failure-chart">
+        <div role="img" aria-label="Stacked bars of episode outcomes. Success: GPT-5.4 3.3%, Gemini 3 Flash 10.0%, GPT-6.2 Sol 48.9%, Claude Fable 5.2 58.9%. Low-progress failures (drift and oscillation, premature termination, budget exhaustion): 64.4%, 30.0%, 13.3% and 8.9% respectively.">
+          <div class="failure-row"><span>GPT-5.4</span><div class="failure-bar"><span class="f-success" style="flex-grow: 3;" tabindex="0" data-tip="Success: 3.3% (3 of 90 episodes)"></span><span class="f-unmet" style="flex-grow: 16;" tabindex="0" data-tip="Unmet mission objectives: 17.8% (16 of 90 episodes)">17.8</span><span class="f-align" style="flex-grow: 7;" tabindex="0" data-tip="Altitude or alignment failure: 7.8% (7 of 90 episodes)">7.8</span><span class="f-collision" style="flex-grow: 6;" tabindex="0" data-tip="Continuous collision: 6.7% (6 of 90 episodes)">6.7</span><span class="f-drift" style="flex-grow: 34;" tabindex="0" data-tip="Drift and oscillation: 37.8% (34 of 90 episodes)">37.8</span><span class="f-premature" style="flex-grow: 6;" tabindex="0" data-tip="Premature termination: 6.7% (6 of 90 episodes)">6.7</span><span class="f-budget" style="flex-grow: 18;" tabindex="0" data-tip="Budget exhaustion: 20.0% (18 of 90 episodes)">20.0</span></div></div>
+          <div class="failure-row"><span>Gemini 3 Flash</span><div class="failure-bar"><span class="f-success" style="flex-grow: 9;" tabindex="0" data-tip="Success: 10.0% (9 of 90 episodes)">10.0</span><span class="f-unmet" style="flex-grow: 29;" tabindex="0" data-tip="Unmet mission objectives: 32.2% (29 of 90 episodes)">32.2</span><span class="f-align" style="flex-grow: 21;" tabindex="0" data-tip="Altitude or alignment failure: 23.3% (21 of 90 episodes)">23.3</span><span class="f-collision" style="flex-grow: 4;" tabindex="0" data-tip="Continuous collision: 4.4% (4 of 90 episodes)"></span><span class="f-drift" style="flex-grow: 6;" tabindex="0" data-tip="Drift and oscillation: 6.7% (6 of 90 episodes)">6.7</span><span class="f-premature" style="flex-grow: 13;" tabindex="0" data-tip="Premature termination: 14.4% (13 of 90 episodes)">14.4</span><span class="f-budget" style="flex-grow: 8;" tabindex="0" data-tip="Budget exhaustion: 8.9% (8 of 90 episodes)">8.9</span></div></div>
+          <div class="failure-row"><span>GPT-6.2 Sol</span><div class="failure-bar"><span class="f-success" style="flex-grow: 44;" tabindex="0" data-tip="Success: 48.9% (44 of 90 episodes)">48.9</span><span class="f-unmet" style="flex-grow: 16;" tabindex="0" data-tip="Unmet mission objectives: 17.8% (16 of 90 episodes)">17.8</span><span class="f-align" style="flex-grow: 15;" tabindex="0" data-tip="Altitude or alignment failure: 16.7% (15 of 90 episodes)">16.7</span><span class="f-collision" style="flex-grow: 3;" tabindex="0" data-tip="Continuous collision: 3.3% (3 of 90 episodes)"></span><span class="f-drift" style="flex-grow: 9;" tabindex="0" data-tip="Drift and oscillation: 10.0% (9 of 90 episodes)">10.0</span><span class="f-budget" style="flex-grow: 3;" tabindex="0" data-tip="Budget exhaustion: 3.3% (3 of 90 episodes)"></span></div></div>
+          <div class="failure-row"><span>Claude Fable 5.2</span><div class="failure-bar"><span class="f-success" style="flex-grow: 53;" tabindex="0" data-tip="Success: 58.9% (53 of 90 episodes)">58.9</span><span class="f-unmet" style="flex-grow: 8;" tabindex="0" data-tip="Unmet mission objectives: 8.9% (8 of 90 episodes)">8.9</span><span class="f-align" style="flex-grow: 13;" tabindex="0" data-tip="Altitude or alignment failure: 14.4% (13 of 90 episodes)">14.4</span><span class="f-collision" style="flex-grow: 8;" tabindex="0" data-tip="Continuous collision: 8.9% (8 of 90 episodes)">8.9</span><span class="f-drift" style="flex-grow: 2;" tabindex="0" data-tip="Drift and oscillation: 2.2% (2 of 90 episodes)"></span><span class="f-premature" style="flex-grow: 6;" tabindex="0" data-tip="Premature termination: 6.7% (6 of 90 episodes)">6.7</span></div></div>
+        </div>
+        <div class="failure-legend"><span><i class="f-success"></i>Success</span><span><i class="f-unmet"></i>Unmet mission objectives</span><span><i class="f-align"></i>Altitude or alignment failure</span><span><i class="f-collision"></i>Continuous collision</span><span><i class="f-drift"></i>Drift and oscillation</span><span><i class="f-premature"></i>Premature termination</span><span><i class="f-budget"></i>Budget exhaustion</span></div>
+      </div>
+
+      <h3 class="title is-4 has-text-centered" style="margin-top: 3rem;">Examples</h3>
       <div class="mission-grid">
         <div class="mission-card">
           <img src="../images/MissionBench/qualitative/campfire_mission4_premature_termination.png"

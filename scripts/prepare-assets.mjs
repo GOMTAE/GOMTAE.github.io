@@ -31,7 +31,10 @@ try {
     multifly: { source: "images/MultiFly/banner.png" },
     voxelfix: { source: "images/VoxelFix/overview.png" },
     "voxel-detail": { source: "images/VoxelFix/id-qualitative.png" },
-    missionbench: { source: "images/MissionBench/missionbench_intro.png" },
+    missionbench: {
+      source: "images/MissionBench/missionbench_intro.png",
+      widths: [640, 1280, 1920],
+    },
     flexpath: { source: "images/FlexPath/method_overview.png" },
     "archive-control": { source: "images/Fault-Tolerant UAV Controller.gif" },
     "archive-planning": { source: "images/UAV Path Planning with DL.gif" },
@@ -39,7 +42,7 @@ try {
     "archive-mesh": { source: "images/Area Mesh Generation.gif" },
   };
   for (const [name, asset] of Object.entries(sources)) {
-    for (const width of [640, 1280]) {
+    for (const width of asset.widths ?? [640, 1280]) {
       let pipeline = sharp(asset.source, { page: 0 }).flatten({
         background: "#ffffff",
       });
@@ -68,6 +71,11 @@ try {
     .composite([{ input: image, left: 765, top: 370 }])
     .jpeg({ quality: 90 })
     .toFile(`${directory}/social.jpg`);
+  await sharp(sources.missionbench.source)
+    .flatten({ background: "#ffffff" })
+    .resize({ width: 1200 })
+    .jpeg({ quality: 88 })
+    .toFile(`${directory}/missionbench-social.jpg`);
   const sizes = {};
   for (const name of Object.keys(sources))
     sizes[name] = await sharp(`${directory}/${name}-1280.webp`)
